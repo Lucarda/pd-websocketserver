@@ -455,22 +455,23 @@ static void *websocketserver_new(void)
 
 
 
-void websocketserver_setup(void) {
+void websocketserver_setup(void) 
+{
 
-      websocketserver_class = class_new(gensym("websocketserver"),
-                       (t_newmethod)websocketserver_new,
-                       (t_method)websocketserver_free,
-                       sizeof(t_websocketserver),
-                       CLASS_DEFAULT,
-                       0);
+    websocketserver_class = class_new(gensym("websocketserver"),
+                   (t_newmethod)websocketserver_new,
+                   (t_method)websocketserver_free,
+                   sizeof(t_websocketserver),
+                   CLASS_DEFAULT,
+                   0);
 
-      //class_addbang(websocketserver_class, websocketserver_main);
-      class_addmethod(websocketserver_class, (t_method)websocketserver_main, gensym("connect"), A_FLOAT, 0);
-      class_addmethod(websocketserver_class, (t_method)websocketserver_disconnect, gensym("disconnect"), 0);
-      class_addmethod(websocketserver_class, (t_method)websocketserver_send, gensym("send"), A_FLOAT, 0);
-      class_addmethod(websocketserver_class, (t_method)closeclient, gensym("closeclient"), A_FLOAT, 0);
-      class_addmethod(websocketserver_class, (t_method)verbosity, gensym("verbosity"), A_FLOAT, 0);
-      class_addanything(websocketserver_class, (t_method)fudi_any);
+    //class_addbang(websocketserver_class, websocketserver_main);
+    class_addmethod(websocketserver_class, (t_method)websocketserver_main, gensym("connect"), A_FLOAT, 0);
+    class_addmethod(websocketserver_class, (t_method)websocketserver_disconnect, gensym("disconnect"), 0);
+    class_addmethod(websocketserver_class, (t_method)websocketserver_send, gensym("send"), A_FLOAT, 0);
+    class_addmethod(websocketserver_class, (t_method)closeclient, gensym("closeclient"), A_FLOAT, 0);
+    class_addmethod(websocketserver_class, (t_method)verbosity, gensym("verbosity"), A_FLOAT, 0);
+    class_addanything(websocketserver_class, (t_method)fudi_any);
 
 }
 
