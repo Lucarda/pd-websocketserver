@@ -1,7 +1,7 @@
 Changelog for pd-websocketserver
 
 
-v0.0.3, dated 24-6-2026
+v0.0.3, dated 01-07-2026
 - Implement Pd's new pd_queue_mess() to get thread safe output to the outlets. Needs Pd 0.56-0 or greater.
 
 v0.0.2, dated 16-11-2021
