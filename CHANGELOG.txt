@@ -1,5 +1,9 @@
 Changelog for pd-websocketserver
 
+
+v0.0.3, dated 24-6-2026
+- Implement Pd's new pd_queue_mess() to get thread safe output to the outlets. Needs Pd 0.56-0 or greater.
+
 v0.0.2, dated 16-11-2021
 - Updated files from https://github.com/Theldus/wsServer @ baee7bd
 - Now the object also works on macOS: Thanks to Davidson Francis for discovering why:

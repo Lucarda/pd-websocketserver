@@ -184,6 +184,11 @@ static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 		exit(0);  \
 	} while (0);
 
+
+ // lucarda forward declaration
+static void *ws_establishconnection(t_websocketserver *x);
+
+
 /**
  * @brief Shutdown and close a given socket.
  *
@@ -1274,6 +1279,14 @@ static int next_frame(struct ws_frame_data *wfd, int idx)
 	return (0);
 }
 
+
+static void *ws_establishconnection_do_thread(void *z)
+{
+  t_websocketserver *x = (t_websocketserver*)z;
+  ws_establishconnection(x);
+  return 0;
+}
+
 /**
  * @brief Establishes to connection with the client and trigger
  * events when occurs one.
@@ -1374,7 +1387,8 @@ closed:
 	pthread_cond_destroy(&client_socks[connection_index].cnd_state_close);
 	pthread_mutex_destroy(&client_socks[connection_index].mtx_state);
 	client_socks[connection_index].close_thrd = false;
-	return (x->connection_index);
+	//return (x->connection_index);
+
 }
 
 /**
@@ -1437,7 +1451,7 @@ static void *ws_accept(t_websocketserver *x)
 		/* Client socket added to socks list ? */
 		if (i != MAX_CLIENTS)
 		{
-			if (pthread_create(&client_thread, NULL, ws_establishconnection, x))
+			if (pthread_create(&client_thread, NULL, ws_establishconnection_do_thread, x))
 				post("Could not create the client thread!");
 
 			pthread_detach(client_thread);
@@ -1449,9 +1463,13 @@ static void *ws_accept(t_websocketserver *x)
 	}
 	sleep(2);
 	logpost(x,2,"websocket port: %d closed.", x->pd_port);
-	SETSYMBOL(&x->serverstatus[0], gensym("server-running"));
-	SETFLOAT(&x->serverstatus[1], 0);
-	outlet_list(x->list_out2, NULL, 2, x->serverstatus);
+    
+    t_dynamic_packet *packet = getbytes(sizeof(t_dynamic_packet));
+    packet->count = 2;
+    packet->atom = getbytes(packet->count * sizeof(t_atom));
+	SETSYMBOL(&packet->atom[0], gensym("server-running"));
+	SETFLOAT(&packet->atom[1], 0);
+	pd_queue_mess(&pd_maininstance, &x->x_obj.te_g.g_pd, packet, receiver_four);
 	pthread_exit(NULL);
 	//free(data);
 	//return;
@@ -1553,9 +1571,13 @@ int ws_socket(struct ws_events *evs, t_websocketserver *x)
 	//printf("Waiting for incoming connections...\n");
 	memset(client_socks, -1, sizeof(client_socks));
 	logpost(x,2,"websocket port: %d waiting for incoming connections...", x->pd_port);
-	SETSYMBOL(&x->serverstatus[0], gensym("server-running"));
-	SETFLOAT(&x->serverstatus[1], 1);
-	outlet_list(x->list_out2, NULL, 2, x->serverstatus);
+    
+    t_dynamic_packet *packet = getbytes(sizeof(t_dynamic_packet));
+    packet->count = 2;
+    packet->atom = getbytes(packet->count * sizeof(t_atom));
+	SETSYMBOL(&packet->atom[0], gensym("server-running"));
+	SETFLOAT(&packet->atom[1], 1);
+	pd_queue_mess(&pd_maininstance, &x->x_obj.te_g.g_pd, packet, receiver_four);
 
 	/* Accept connections. */
 	if (!thread_loop) {

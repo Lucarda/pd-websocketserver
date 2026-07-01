@@ -55,26 +55,36 @@ extern "C" {
 #include <pthread.h>
 	
 typedef struct _websocketserver {
-  t_object  x_obj;
-  int pthrdexitmain;
-  pthread_t tid;
-  int intersocket;
-  uint16_t pd_port;
-  t_canvas  *x_canvas;
-  t_outlet *x_msgout, *bytes_out, *sock_out, *list_out2; 
-  int connection_index;
-  t_float broad;
-  char fudi[MAXPDSTRING];
-  int opencloselist[MAX_CLIENTS];
-  int started;
-  t_atom *x_atoms;
-  size_t x_numatoms;
-  int verbosity;
-  t_atom serverstatus[2];  
-  int port_index;
-  int sock;
-  
+    t_object  x_obj;
+    int pthrdexitmain;
+    pthread_t tid;
+    int intersocket;
+    uint16_t pd_port;
+    t_canvas  *x_canvas;
+    t_outlet *msg_out, *bytes_out, *sock_out, *list_out2; 
+    int connection_index;
+    t_float broad;
+    char fudi[MAXPDSTRING];
+    int opencloselist[MAX_CLIENTS];
+    int started;
+    t_atom *x_atoms;
+    size_t x_numatoms;
+    int verbosity;
+    t_atom serverstatus[2];  
+    int port_index;
+    int sock;
+    t_pd     *x_receiver_pd;
 } t_websocketserver;
+
+typedef struct {
+    int count;          
+    t_atom *atom;   
+} t_dynamic_packet;
+
+void receiver_one(t_pd *obj, void *data);
+void receiver_two(t_pd *obj, void *data);
+void receiver_three(t_pd *obj, void *data);
+void receiver_four(t_pd *obj, void *data);
 	
 /////// end Pd //////
 	
