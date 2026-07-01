@@ -3,7 +3,7 @@ lib.name = websocketserver
 
 # todo: figure how to upgrade the code to not use the ugly -Wno-error=$ that is needed in modern compilers 
 
-cflags = -I ./include -Wno-error=int-conversion -Wno-error=incompatible-pointer-types
+cflags = -I ./include
 ldlibs += -lpthread 
 
 
@@ -25,7 +25,7 @@ datafiles = \
 
 
 define forWindows
-  ldlibs = -lws2_32 
+  ldlibs = -lws2_32 -static -lpthread
 endef
 
 
