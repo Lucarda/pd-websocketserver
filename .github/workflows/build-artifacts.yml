@@ -5,7 +5,7 @@ on:
     branches: [ '**' ]  # This matches all branches
 
 env:
-  PD_VERSION: 0.55-1
+  PD_VERSION: 0.56-0
 
 jobs:
   
@@ -15,7 +15,7 @@ jobs:
   Linux-amd64-Build:
     runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
 
@@ -30,7 +30,7 @@ jobs:
         make PDDIR=./pure-data/ PDLIBDIR=./out extension=l_amd64 install
        
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: pd-websocketserver-linux-amd64
         path: ./out/*
@@ -41,7 +41,7 @@ jobs:
   Linux-i386-Build:
     runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     - name: Install mutiarch
@@ -61,7 +61,7 @@ jobs:
         make CFLAGS=-m32  LDFLAGS=-m32 PDDIR=./pure-data/ PDLIBDIR=./out extension=l_i386 install
        
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: pd-websocketserver-linux-i386
         path: ./out/*
@@ -74,7 +74,7 @@ jobs:
   Linux-arm-Builds:
     runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     - name: Install arm-mutiarch
@@ -93,7 +93,7 @@ jobs:
         make CC=aarch64-linux-gnu-gcc PDDIR=./pure-data/ PDLIBDIR=./out extension=l_arm64 install
     
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: pd-websocketserver-linux-arm-mutiarch
         path: ./out/*
@@ -106,7 +106,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     - if: runner.os == 'Windows'
@@ -128,10 +128,10 @@ jobs:
       name: Build
       shell: msys2 {0}
       run: |
-        make PDDIR=./pd PDLIBDIR=./out extension=m_amd64 localdep_windows
+        make PDDIR=./pd PDLIBDIR=./out extension=m_amd64 install
         
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: pd-websocketserver-windows-amd64
         path: ./out/*
@@ -144,7 +144,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     - if: runner.os == 'Windows'
@@ -167,10 +167,10 @@ jobs:
       name: Build
       shell: msys2 {0}
       run: |
-        make PDDIR=./pd PDLIBDIR=./out extension=m_i386 localdep_windows
+        make PDDIR=./pd PDLIBDIR=./out extension=m_i386 install
         
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: pd-websocketserver-windows-i386
         path: ./out/*
@@ -181,7 +181,7 @@ jobs:
   macOS-Universal-Build:
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Checkout submodules
       run: git submodule update --init --recursive
     
@@ -196,7 +196,7 @@ jobs:
         make PDDIR=./pure-data/ PDLIBDIR=./out arch="x86_64 arm64" extension=d_fat install
         
     - name: Upload Zip
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name:  pd-websocketserver-macOS-universal
         path: ./out/*
